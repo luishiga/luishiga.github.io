@@ -1,0 +1,18 @@
+{{- with site.Params.cv }}
+<section class="cv" aria-labelledby="cv-title">
+  <h2 id="cv-title">{{ .title }}</h2>
+  <p class="cv-text">{{ .text }}</p>
+  <form id="cv-form" class="cv-form"
+        action="https://app.kit.com/forms/{{ .kitFormId }}/subscriptions" method="post"
+        data-cv-url="{{ .file | relURL }}">
+    <label for="cv-email" class="sr-only">E-mail</label>
+    <input id="cv-email" type="email" name="email_address" placeholder="seu@email.com" autocomplete="email" required>
+    <button type="submit">Receber CV</button>
+  </form>
+  <div id="cv-success" class="cv-success" hidden>
+    <p>Obrigado! Seu currículo está pronto.</p>
+    <a class="cv-download" href="{{ .file | relURL }}" download>Baixar CV</a>
+  </div>
+  <p id="cv-status" class="cv-status" aria-live="polite"></p>
+</section>
+{{- end }}

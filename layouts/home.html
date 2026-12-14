@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Params.name }} · {{ site.Title }}</title>
+  {{ partial "head-seo.html" . }}
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+  <main class="card">
+    <h1>{{ site.Params.name }}</h1>
+    <p class="role">{{ site.Params.role }}</p>
+    <p class="bio">{{ site.Params.bio }}</p>
+    <nav class="links" aria-label="Redes sociais">
+      {{ range site.Params.links }}
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ partial "icon.html" .icon }}<span>{{ .name }}</span></a>
+      {{ end }}
+    </nav>
+    {{ partial "cv-form.html" . }}
+  </main>
+  <script src="{{ "js/cv.js" | relURL }}" defer></script>
+</body>
+</html>

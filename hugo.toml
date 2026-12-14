@@ -1,0 +1,32 @@
+baseURL = "https://luishiga.github.io/"
+locale = "pt-br"
+title = "Portfólio"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "section", "RSS", "404"]
+
+[params]
+  name = "Luis Higa"
+  role = "Engenheiro de Software"
+  bio = "Olá! Sou desenvolvedor apaixonado por criar soluções simples e eficientes. Este é meu portfólio — fique à vontade para conhecer meu trabalho e entrar em contato pelas redes abaixo."
+
+  [[params.links]]
+    name = "LinkedIn"
+    icon = "linkedin"
+    url = "https://www.linkedin.com/in/luishiga"
+  [[params.links]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/luishiga"
+  [[params.links]]
+    name = "Instagram"
+    icon = "instagram"
+    url = "https://www.instagram.com/seu-usuario"
+
+  [params.cv]
+    file = "cv.pdf"              # coloque o arquivo em static/cv.pdf
+    kitFormId = "SEU_FORM_ID"    # ID do formulário no Kit (app.kit.com)
+    title = "Baixe meu currículo"
+    text = "Informe seu e-mail para baixar o CV e receber novidades."
+
+  [params.seo]
+    image = "og-image.png"       # imagem 1200x630 em static/ (opcional)

@@ -1,0 +1,23 @@
+{{- $title := printf "%s · %s" site.Params.name site.Params.role -}}
+{{- $desc := site.Params.bio -}}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- $favicon := resources.Get "favicon.svg" | resources.ExecuteAsTemplate "favicon.svg" . }}
+<link rel="icon" type="image/svg+xml" href="{{ $favicon.RelPermalink }}">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta name="twitter:card" content="{{ cond (fileExists (printf "static/%s" site.Params.seo.image)) "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with site.Params.seo.image }}{{ if fileExists (printf "static/%s" .) }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta name="twitter:image" content="{{ . | absURL }}">
+{{- end }}{{ end }}
+
+{{- $sameAs := slice }}{{ range site.Params.links }}{{ $sameAs = $sameAs | append .url }}{{ end }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "Person" "name" site.Params.name "jobTitle" site.Params.role "url" .Permalink "sameAs" $sameAs }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
