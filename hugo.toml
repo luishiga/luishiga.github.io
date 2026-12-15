@@ -17,10 +17,6 @@ disableKinds = ["taxonomy", "term", "section", "RSS", "404"]
     name = "GitHub"
     icon = "github"
     url = "https://github.com/luishiga"
-  [[params.links]]
-    name = "Instagram"
-    icon = "instagram"
-    url = "https://www.instagram.com/seu-usuario"
 
   [params.cv]
     file = "cv.pdf"              # coloque o arquivo em static/cv.pdf
