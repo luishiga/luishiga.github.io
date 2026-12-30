@@ -18,11 +18,5 @@ disableKinds = ["taxonomy", "term", "section", "RSS", "404"]
     icon = "github"
     url = "https://github.com/luishiga"
 
-  [params.cv]
-    file = "cv.pdf"              # coloque o arquivo em static/cv.pdf
-    kitFormId = "SEU_FORM_ID"    # ID do formulário no Kit (app.kit.com)
-    title = "Baixe meu currículo"
-    text = "Informe seu e-mail para baixar o CV e receber novidades."
-
   [params.seo]
     image = "og-image.png"       # imagem 1200x630 em static/ (opcional)
